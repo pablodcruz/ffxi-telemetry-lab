@@ -25,6 +25,11 @@ def test_hourly_refresh_runs_isolated_pipeline_without_upload(
     )
     monkeypatch.setattr(
         hourly_refresh,
+        "sample_token_usage",
+        lambda *args, **kwargs: calls.append("tokens") or {"written_rows": 1},
+    )
+    monkeypatch.setattr(
+        hourly_refresh,
         "sample_state",
         lambda *args, **kwargs: calls.append("observe") or {"written_rows": 1},
     )
@@ -41,8 +46,9 @@ def test_hourly_refresh_runs_isolated_pipeline_without_upload(
     monkeypatch.setattr(
         hourly_refresh,
         "export_public_snapshot",
-        lambda *args, **kwargs: calls.append("export")
-        or {"generated_at": "2026-07-30T20:05:00+00:00"},
+        lambda *args, **kwargs: (
+            calls.append("export") or {"generated_at": "2026-07-30T20:05:00+00:00"}
+        ),
     )
 
     result = hourly_refresh.refresh_public_metrics(
@@ -54,7 +60,8 @@ def test_hourly_refresh_runs_isolated_pipeline_without_upload(
         project_dir=tmp_path,
     )
 
-    assert calls == ["collect", "observe", "warehouse", "dbt", "export"]
+    assert calls == ["collect", "tokens", "observe", "warehouse", "dbt", "export"]
+    assert result["token_usage"] == {"written_rows": 1}
     assert result["publish"] is None
     assert (data_dir / ".state/public-refresh.lock").is_file()
 

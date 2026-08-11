@@ -7,6 +7,9 @@ This site contains no raw telemetry, row-level records, credentials, agent IDs,
 lease IDs, target names, or full Git SHAs. Its values are copied only from the
 reviewed public snapshot produced by the parent analytics repository.
 
+Its token-economy panel publishes measured checkpoint deltas and efficiency
+ratios only. Private cumulative token counters are never shipped to the site.
+
 Requires Node.js 22.13 or later.
 
 ```bash

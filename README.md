@@ -16,6 +16,7 @@ Git SHAs, credentials, Parquet, and DuckDB files are never published.
 ```text
 FFXI JSONL files (read only)
 Optional allowlisted NM map snapshot (read only)
+Optional cumulative token checkpoints (read only)
   -> allowlisted collector
   -> immutable Bronze Parquet + quarantine
   -> DuckDB / dbt Silver
@@ -112,6 +113,7 @@ Bronze lineage:
 - `silver_fights`
 - `silver_navigation_attempts`
 - `silver_state_snapshots`
+- `silver_agent_usage`
 
 Gold models power the notebook and dashboard:
 
@@ -121,11 +123,26 @@ Gold models power the notebook and dashboard:
 - `gold_mcp_operation_reliability`
 - `gold_performance_by_git_commit`
 - `gold_data_quality`
+- `gold_token_efficiency`
 
 Unavailable fields remain unavailable. Historical fight events do not contain
 EXP deltas, deaths, recoveries, job, or trustworthy handoff duration. The
 dashboard labels observer-only counters and proxy metrics rather than filling
 those gaps.
+
+### Token cost and efficiency
+
+When the source project exposes the optional allowlisted
+`runtime/agent-usage.json` checkpoint file, the refresh reads it without
+locking or modifying it. Deterministic checkpoint identities make collection
+idempotent. The private Bronze rows retain cumulative counters locally; the
+public contract exposes only elapsed-period deltas and rates.
+
+The dashboard reports measured tokens per hour and, only where the same time
+bucket has outcome coverage, tokens per fight, tokens per 1,000 EXP or gil,
+and EXP or gil per 100,000 tokens. Hour, day, and week views use the same
+measured intervals. Missing overlap remains visibly unavailable instead of
+being estimated from unrelated periods.
 
 ## Notebook and dashboards
 
@@ -198,23 +215,24 @@ time, lease, phase, zone, current target, counters, metrics, configuration hash,
 and the source HEAD observed at ingestion. It writes only inside this project
 and never polls gameplay MCP.
 
-The live installation runs the independent publisher at five minutes past each
-hour:
+When scheduling is enabled, the independent publisher can run at five minutes
+past each hour:
 
 ```bash
 ffxi-telemetry refresh-public
 ```
 
 That command incrementally collects the allowlisted append-only files, samples
-current state, refreshes DuckDB, runs the tested dbt models, exports the reviewed
-aggregate contract, and overwrites one public Vercel Blob JSON object. Raw
-telemetry never leaves the local machine. A publishing failure cannot stop the
-observer or gameplay.
+current state and optional token checkpoints, refreshes DuckDB, runs the tested
+dbt models, exports the reviewed aggregate contract, and overwrites one public
+Vercel Blob JSON object. Raw telemetry and absolute token counters never leave
+the local machine. A publishing failure cannot stop the observer or gameplay.
 
 `refresh-public` is the complete dashboard update boundary. It publishes one
 schema-versioned snapshot containing progression, EXP/gil velocity, combat,
 navigation, MCP reliability, Git-commit performance, data quality, and all 20
-NM cards. Before upload it rejects missing datasets, missing required fields,
+NM cards, plus aggregate token burn and efficiency when checkpoints exist.
+Before upload it rejects missing datasets, missing required fields,
 unexpected row counts, a mismatched contract manifest, or a snapshot generated
 more than 20 minutes earlier. After upload it downloads the cache-busted Blob,
 checks the exact SHA-256 bytes, and reruns the privacy and dashboard contracts.
@@ -226,11 +244,10 @@ different publication generations.
 
 After creating a public Blob store for the linked Vercel project, pull its
 ignored environment values into `.env.vercel`. Schedule `refresh-public` with a
-local task runner that can read the configured source root. The current
-installation uses an active Codex hourly automation; this avoids macOS denying
-an unattended LaunchAgent access to a source under `Documents`.
+local task runner that can read the configured source root. Scheduling is
+optional and can remain disabled while gameplay is inactive.
 
-Each hourly refresh takes one state sample, which is sufficient for hour-over-
+Each scheduled refresh takes one state sample, which is sufficient for hour-over-
 hour EXP and gil counter deltas while keeping local work small. The public
 dashboard checks the reviewed aggregate object every ten minutes
 and whenever its tab regains focus. Hour charts show completed buckets only;

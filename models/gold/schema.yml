@@ -65,3 +65,27 @@ models:
     columns:
       - name: source
         tests: [unique, not_null]
+
+  - name: gold_token_efficiency
+    description: Measured token burn and outcome efficiency by hour, day, and week.
+    columns:
+      - name: period_grain
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["hour", "day", "week"]
+                quote: true
+      - name: period_start
+        tests: [not_null]
+      - name: tokens_consumed
+        tests: [not_null]
+      - name: metric_quality
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "measured_with_progression_overlap"
+                  - "measured_with_fight_overlap"
+                  - "measured_checkpoint_delta"
+                quote: true

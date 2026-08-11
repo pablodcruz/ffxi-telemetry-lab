@@ -34,10 +34,13 @@ test("server-renders the public telemetry dashboard", async () => {
   assert.match(html, /FFXI Telemetry — Autonomy, measured/);
   assert.match(html, /Autonomy,/);
   assert.match(html, /measured\./);
-  assert.match(html, /1,793/);
-  assert.match(html, /66,847/);
+  assert.match(html, /Completed fights/);
+  assert.match(html, /MCP operations/);
   assert.match(html, /EXP and gil, normalized by active time/);
   assert.match(html, /Current (?:<!-- -->)?hour(?:<!-- -->)? EXP\/hour/);
+  assert.match(html, /More autonomous progress per token/);
+  assert.match(html, /Measured token burn/);
+  assert.match(html, /Latest tokens per fight/);
   assert.match(
     html,
     /Completed (?:<!-- -->)?hour(?:<!-- -->)?s/,
@@ -54,13 +57,14 @@ test("server-renders the public telemetry dashboard", async () => {
 });
 
 test("source contains only the finished dashboard experience", async () => {
-  const [layout, page, css, liveConfig, nmCarousel, progressionPanel, nmCatalog, packageJson, hostingJson] = await Promise.all([
+  const [layout, page, css, liveConfig, nmCarousel, progressionPanel, tokenPanel, nmCatalog, packageJson, hostingJson] = await Promise.all([
     readFile(new URL("app/layout.tsx", siteRoot), "utf8"),
     readFile(new URL("app/page.tsx", siteRoot), "utf8"),
     readFile(new URL("app/globals.css", siteRoot), "utf8"),
     readFile(new URL("app/live-config.ts", siteRoot), "utf8"),
     readFile(new URL("app/nm-carousel.tsx", siteRoot), "utf8"),
     readFile(new URL("app/progression-rate-panel.tsx", siteRoot), "utf8"),
+    readFile(new URL("app/token-efficiency-panel.tsx", siteRoot), "utf8"),
     readFile(new URL("public/data/nm_catalog.json", siteRoot), "utf8"),
     readFile(new URL("package.json", siteRoot), "utf8"),
     readFile(new URL(".openai/hosting.json", siteRoot), "utf8"),
@@ -74,7 +78,8 @@ test("source contains only the finished dashboard experience", async () => {
   assert.doesNotMatch(page, /value="1,245"/);
   assert.doesNotMatch(page, /value="47,094"/);
   assert.match(page, /ProgressionRatePanel/);
-  assert.match(page, /Hourly refresh/);
+  assert.match(page, /TokenEfficiencyPanel/);
+  assert.match(page, /Snapshot refresh/);
   assert.match(page, /dashboard_contract/);
   assert.match(page, /REQUIRED_DASHBOARD_DATASETS/);
   assert.match(page, /snapshot={snapshot as unknown as ProgressionSnapshot}/);
@@ -94,6 +99,8 @@ test("source contains only the finished dashboard experience", async () => {
   assert.match(nmCarousel, /recorded_defeat_count/);
   assert.doesNotMatch(nmCarousel, /PUBLIC_TELEMETRY_SNAPSHOT_URL/);
   assert.doesNotMatch(progressionPanel, /PUBLIC_TELEMETRY_SNAPSHOT_URL/);
+  assert.doesNotMatch(tokenPanel, /PUBLIC_TELEMETRY_SNAPSHOT_URL/);
+  assert.match(tokenPanel, /Absolute\s+counters and raw usage rows never leave/);
   assert.equal(JSON.parse(nmCatalog).nms.length, 20);
   assert.match(liveConfig, /https:\/\/.*\.public\.blob\.vercel-storage\.com/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);

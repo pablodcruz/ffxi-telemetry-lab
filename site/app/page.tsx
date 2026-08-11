@@ -7,6 +7,10 @@ import {
   ProgressionRatePanel,
   type ProgressionSnapshot,
 } from "./progression-rate-panel";
+import {
+  TokenEfficiencyPanel,
+  type TokenEfficiencySnapshot,
+} from "./token-efficiency-panel";
 import { PUBLIC_TELEMETRY_SNAPSHOT_URL } from "./live-config";
 import publicSnapshot from "../public/data/public_snapshot.json";
 
@@ -100,6 +104,8 @@ const REQUIRED_DASHBOARD_DATASETS = [
   "progress_daily",
   "progression_velocity",
   "progression_current",
+  "token_usage_summary",
+  "token_efficiency",
   "combat_daily",
   "navigation_daily",
   "mcp_operations",
@@ -181,7 +187,7 @@ function isSafeDashboardSnapshot(value: unknown): value is DashboardSnapshot {
     return Array.isArray(rows) && rows.length === rowCounts?.[name];
   });
   return (
-    candidate.schema_version >= 5 &&
+    candidate.schema_version >= 6 &&
     typeof candidate.generated_at === "string" &&
     candidate.dashboard_contract?.version === 1 &&
     candidate.dashboard_contract?.single_snapshot === true &&
@@ -419,6 +425,7 @@ export default function Home() {
         <nav aria-label="Dashboard sections">
           <a href="#notorious-monsters">NM watch</a>
           <a href="#progression">Progression</a>
+          <a href="#efficiency">Token economy</a>
           <a href="#combat">Combat</a>
           <a href="#navigation">Navigation</a>
           <a href="#quality">Data quality</a>
@@ -507,7 +514,7 @@ export default function Home() {
               <span>03</span>
               <i />
               <strong>Gold</strong>
-              <small>47 nodes pass</small>
+              <small>dbt build passes</small>
             </div>
           </div>
           <div className="terminal-status">
@@ -579,7 +586,7 @@ export default function Home() {
             <i />
           </div>
           <small>
-            {refreshState === "offline" ? "Endpoint unavailable" : "Hourly refresh"}
+            {refreshState === "offline" ? "Endpoint unavailable" : "Snapshot refresh"}
             {" · "}{relativeAge(snapshot.generated_at, now)}
           </small>
         </div>
@@ -648,6 +655,8 @@ export default function Home() {
           </div>
 
           <ProgressionRatePanel snapshot={snapshot as unknown as ProgressionSnapshot} />
+
+          <TokenEfficiencyPanel snapshot={snapshot as unknown as TokenEfficiencySnapshot} />
 
           <aside className="coverage-callout">
             <span>Coverage note</span>
@@ -801,7 +810,7 @@ export default function Home() {
           <div className="quality-summary">
             <div><strong>{qualityRows.length}</strong><span>tracked sources</span></div>
             <div><strong>{formatNumber(bronzeRows)}</strong><span>Bronze events</span></div>
-            <div><strong>47/47</strong><span>dbt nodes passed</span></div>
+            <div><strong>PASS</strong><span>dbt build status</span></div>
           </div>
           <div className="quality-table" role="table" aria-label="Source reconciliation">
             <div className="quality-head" role="row">

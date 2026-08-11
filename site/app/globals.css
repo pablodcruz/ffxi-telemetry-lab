@@ -1440,6 +1440,14 @@ h3 {
     linear-gradient(145deg, rgba(17, 19, 24, 0.98), rgba(10, 11, 14, 0.98));
 }
 
+.token-panel {
+  border-color: rgba(239, 190, 66, 0.24);
+  background:
+    radial-gradient(circle at 94% 0%, rgba(239, 190, 66, 0.14), transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(200, 255, 61, 0.06), transparent 28%),
+    linear-gradient(145deg, rgba(17, 19, 24, 0.98), rgba(10, 11, 14, 0.98));
+}
+
 .velocity-heading {
   display: flex;
   align-items: end;
@@ -1628,6 +1636,40 @@ h3 {
 
 .velocity-gil {
   color: #ffd166;
+}
+
+.velocity-token {
+  color: var(--gold);
+}
+
+.token-chart {
+  margin-top: 12px;
+}
+
+.token-efficiency-note {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 22px;
+  margin-top: 12px;
+  padding: 18px 20px;
+  border: 1px solid rgba(239, 190, 66, 0.16);
+  border-radius: 8px;
+  background: rgba(239, 190, 66, 0.035);
+}
+
+.token-efficiency-note span {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.token-efficiency-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .velocity-bars {
@@ -2468,6 +2510,11 @@ footer p {
 
   .velocity-kpis > div:last-child {
     border-bottom: 0;
+  }
+
+  .token-efficiency-note {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .column-chart {

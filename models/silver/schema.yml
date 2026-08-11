@@ -60,3 +60,13 @@ models:
         tests: [unique, not_null]
       - name: observed_at
         tests: [not_null]
+
+  - name: silver_agent_usage
+    description: Private cumulative Codex token checkpoints at one row per measured sample.
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: sampled_at
+        tests: [not_null]
+      - name: cumulative_tokens
+        tests: [not_null]
