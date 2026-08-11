@@ -13,6 +13,7 @@ from .blob_publish import publish_public_snapshot
 from .collector import collect
 from .observer import sample_state
 from .public_export import export_public_snapshot
+from .token_usage import sample_token_usage
 from .warehouse import prepare_warehouse
 
 
@@ -100,6 +101,7 @@ def refresh_public_metrics(
             historical=False,
             full_scan=False,
         )
+        token_usage = sample_token_usage(source_root, data_dir)
         observation = sample_state(source_root, data_dir)
         warehouse = prepare_warehouse(data_dir, duckdb_path)
         _build_gold_models(
@@ -109,13 +111,10 @@ def refresh_public_metrics(
             dbt_bin,
         )
         exported = export_public_snapshot(duckdb_path, str(output))
-        published = (
-            publish_public_snapshot(output, pathname=blob_pathname)
-            if upload
-            else None
-        )
+        published = publish_public_snapshot(output, pathname=blob_pathname) if upload else None
     return {
         "collection": collection,
+        "token_usage": token_usage,
         "observation": observation,
         "warehouse": warehouse,
         "export": exported,

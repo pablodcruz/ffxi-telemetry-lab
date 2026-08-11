@@ -18,8 +18,7 @@ def _complete_snapshot(generated_at: dt.datetime) -> dict[str, object]:
     for name, fields in DASHBOARD_DATASET_FIELDS.items():
         row_count = 20 if name == "nm_status" else 1
         datasets[name] = [
-            {field: f"{name}-{index}-{field}" for field in fields}
-            for index in range(row_count)
+            {field: f"{name}-{index}-{field}" for field in fields} for index in range(row_count)
         ]
     snapshot: dict[str, object] = {
         "schema_version": PUBLIC_SCHEMA_VERSION,
@@ -44,6 +43,17 @@ def test_complete_dashboard_contract_accepts_every_required_dataset() -> None:
 
     assert set(counts) == set(DASHBOARD_DATASET_FIELDS)
     assert counts["nm_status"] == 20
+
+
+def test_dashboard_contract_allows_token_history_to_start_empty() -> None:
+    now = dt.datetime(2026, 8, 2, 17, 0, tzinfo=dt.timezone.utc)
+    snapshot = _complete_snapshot(now)
+    snapshot["datasets"]["token_efficiency"] = []  # type: ignore[index]
+    snapshot["dashboard_contract"] = build_dashboard_contract(snapshot["datasets"])
+
+    counts = validate_dashboard_contract(snapshot, now=now)
+
+    assert counts["token_efficiency"] == 0
 
 
 def test_dashboard_contract_rejects_a_forgotten_dataset() -> None:

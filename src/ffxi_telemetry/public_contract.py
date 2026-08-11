@@ -4,7 +4,7 @@ import datetime as dt
 from collections.abc import Mapping, Sequence
 from typing import Dict, Optional
 
-PUBLIC_SCHEMA_VERSION = 5
+PUBLIC_SCHEMA_VERSION = 6
 DASHBOARD_CONTRACT_VERSION = 1
 DEFAULT_MAX_SNAPSHOT_AGE_SECONDS = 20 * 60
 
@@ -34,6 +34,32 @@ DASHBOARD_DATASET_FIELDS = {
         "lease_gil_earned",
         "lease_exp_per_active_hour",
         "lease_gil_per_active_hour",
+        "metric_quality",
+    ),
+    "token_usage_summary": (
+        "model",
+        "measurement_quality",
+        "sample_count",
+        "first_sample_at",
+        "last_sample_at",
+        "observed_seconds",
+        "tokens_consumed",
+        "tokens_per_hour",
+    ),
+    "token_efficiency": (
+        "period_grain",
+        "period_start",
+        "period_end",
+        "is_complete",
+        "model",
+        "elapsed_seconds",
+        "tokens_consumed",
+        "tokens_per_hour",
+        "tokens_per_1000_exp",
+        "tokens_per_1000_gil",
+        "tokens_per_fight",
+        "exp_per_100k_tokens",
+        "gil_per_100k_tokens",
         "metric_quality",
     ),
     "combat_daily": (
@@ -107,6 +133,7 @@ DASHBOARD_DATASET_FIELDS = {
 DASHBOARD_MINIMUM_ROWS = {
     **{name: 1 for name in DASHBOARD_DATASET_FIELDS},
     "nm_status": 20,
+    "token_efficiency": 0,
 }
 
 
@@ -143,8 +170,7 @@ def validate_dashboard_datasets(datasets: object) -> Dict[str, int]:
             missing = [field for field in required_fields if field not in row]
             if missing:
                 raise ValueError(
-                    f"dashboard dataset {name}[{index}] is missing fields: "
-                    + ", ".join(missing)
+                    f"dashboard dataset {name}[{index}] is missing fields: " + ", ".join(missing)
                 )
         row_counts[name] = len(rows)
     return row_counts
@@ -168,18 +194,14 @@ def validate_dashboard_contract(
     max_age_seconds: int = DEFAULT_MAX_SNAPSHOT_AGE_SECONDS,
 ) -> Dict[str, int]:
     if snapshot.get("schema_version") != PUBLIC_SCHEMA_VERSION:
-        raise ValueError(
-            f"public snapshot schema_version must be {PUBLIC_SCHEMA_VERSION}"
-        )
+        raise ValueError(f"public snapshot schema_version must be {PUBLIC_SCHEMA_VERSION}")
 
     row_counts = validate_dashboard_datasets(snapshot.get("datasets"))
     contract = snapshot.get("dashboard_contract")
     if not isinstance(contract, Mapping):
         raise ValueError("public snapshot is missing its dashboard contract")
     if contract.get("version") != DASHBOARD_CONTRACT_VERSION:
-        raise ValueError(
-            f"dashboard contract version must be {DASHBOARD_CONTRACT_VERSION}"
-        )
+        raise ValueError(f"dashboard contract version must be {DASHBOARD_CONTRACT_VERSION}")
     if contract.get("single_snapshot") is not True:
         raise ValueError("dashboard contract must declare a single snapshot")
     if contract.get("required_datasets") != list(DASHBOARD_DATASET_FIELDS):

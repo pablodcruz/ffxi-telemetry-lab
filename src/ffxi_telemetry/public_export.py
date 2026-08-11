@@ -125,6 +125,50 @@ PUBLIC_QUERIES = {
         from gold.gold_progression_velocity
         qualify row_number() over (order by observed_at desc, event_id desc) = 1
     """,
+    "token_usage_summary": """
+        select
+          coalesce(arg_max(model, last_sample_at), 'unavailable') model,
+          case
+            when count(*) > 0 then 'measured_checkpoint_delta'
+            else 'unavailable'
+          end measurement_quality,
+          (select count(*)::bigint from silver.silver_agent_usage) sample_count,
+          cast((select min(sampled_at) from silver.silver_agent_usage) as varchar)
+            first_sample_at,
+          cast((select max(sampled_at) from silver.silver_agent_usage) as varchar)
+            last_sample_at,
+          coalesce(sum(elapsed_seconds), 0)::bigint observed_seconds,
+          coalesce(sum(tokens_consumed), 0)::bigint tokens_consumed,
+          sum(tokens_consumed) * 3600.0 / nullif(sum(elapsed_seconds), 0)
+            tokens_per_hour
+        from gold.gold_token_efficiency
+        where period_grain = 'hour'
+    """,
+    "token_efficiency": """
+        select
+          period_grain,
+          cast(period_start as varchar) period_start,
+          cast(period_end as varchar) period_end,
+          is_complete,
+          model,
+          elapsed_seconds,
+          tokens_consumed,
+          tokens_per_hour,
+          exp_earned,
+          gil_earned,
+          completed_fights,
+          tokens_per_1000_exp,
+          tokens_per_1000_gil,
+          tokens_per_fight,
+          exp_per_100k_tokens,
+          gil_per_100k_tokens,
+          observed_intervals,
+          metric_quality
+        from gold.gold_token_efficiency
+        order by
+          case period_grain when 'hour' then 1 when 'day' then 2 else 3 end,
+          period_start
+    """,
     "combat_daily": """
         select
           cast(event_date as varchar) event_date,
@@ -287,6 +331,11 @@ def build_public_snapshot(duckdb_path: Path) -> Dict[str, object]:
                 "Per-active-hour rates divide summed counter deltas by summed supervisor "
                 "elapsed-time deltas. Rates are never summed. Intervals with counter resets, "
                 "non-positive active time, or observation gaps over 75 minutes are excluded."
+            ),
+            "token_usage": (
+                "Token totals and rates use deltas between private cumulative checkpoints. "
+                "Only aggregate deltas are published; absolute cumulative counters remain "
+                "private. Efficiency ratios appear only where token and gameplay periods overlap."
             ),
             "deaths_recoveries": "Available only for state-observer-covered periods.",
             "job": "Unavailable in the current event and state contracts.",

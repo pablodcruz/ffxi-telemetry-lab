@@ -1,7 +1,40 @@
 {
   "coverage": {
     "earliest_event_time": "2026-07-25 17:41:07.588-04",
-    "latest_event_time": "2026-07-31 10:07:09.141525-04"
+    "latest_event_time": "2026-08-11 06:13:07.513664-04"
+  },
+  "dashboard_contract": {
+    "dataset_row_counts": {
+      "combat_daily": 8,
+      "commit_performance": 29,
+      "data_quality": 5,
+      "mcp_operations": 34,
+      "navigation_daily": 9,
+      "nm_observer": 1,
+      "nm_status": 20,
+      "progress_daily": 12,
+      "progression_current": 1,
+      "progression_velocity": 14,
+      "token_efficiency": 4,
+      "token_usage_summary": 1
+    },
+    "producer": "ffxi-telemetry refresh-public",
+    "required_datasets": [
+      "progress_daily",
+      "progression_velocity",
+      "progression_current",
+      "token_usage_summary",
+      "token_efficiency",
+      "combat_daily",
+      "navigation_daily",
+      "mcp_operations",
+      "commit_performance",
+      "data_quality",
+      "nm_status",
+      "nm_observer"
+    ],
+    "single_snapshot": true,
+    "version": 1
   },
   "datasets": {
     "combat_daily": [
@@ -68,22 +101,102 @@
       {
         "aggro_response_max_ms": 552.0,
         "aggro_response_p95_ms": 552.0,
-        "attack_issued": 328,
-        "attack_rejection_rate": 0.13227513227513227,
-        "attack_rejections": 50,
-        "combat_spells": 608,
-        "completed_fights": 266,
+        "attack_issued": 1140,
+        "attack_rejection_rate": 0.16666666666666666,
+        "attack_rejections": 228,
+        "combat_spells": 1021,
+        "completed_fights": 885,
         "death_recovery_metric_quality": "state_observer_counter",
-        "deaths": 0,
+        "deaths": 1,
         "event_date": "2026-07-31",
         "handoff_queue_max_ms": 1223021.0,
         "handoff_queue_p95_ms": 272158.59999999986,
         "job_abilities": 0,
-        "proactive_engagements": 200,
-        "reactive_engagements": 128,
-        "recoveries": 12,
-        "target_cycle_errors": 2,
-        "weapon_skills": 147
+        "proactive_engagements": 895,
+        "reactive_engagements": 245,
+        "recoveries": 37,
+        "target_cycle_errors": 21,
+        "weapon_skills": 392
+      },
+      {
+        "aggro_response_max_ms": 209.0,
+        "aggro_response_p95_ms": 209.0,
+        "attack_issued": 468,
+        "attack_rejection_rate": 0.1252336448598131,
+        "attack_rejections": 67,
+        "combat_spells": 219,
+        "completed_fights": 386,
+        "death_recovery_metric_quality": "state_observer_counter",
+        "deaths": 0,
+        "event_date": "2026-08-01",
+        "handoff_queue_max_ms": 1320068.0,
+        "handoff_queue_p95_ms": 694241.0,
+        "job_abilities": 0,
+        "proactive_engagements": 404,
+        "reactive_engagements": 64,
+        "recoveries": 2,
+        "target_cycle_errors": 11,
+        "weapon_skills": 275
+      },
+      {
+        "aggro_response_max_ms": 205.0,
+        "aggro_response_p95_ms": 205.0,
+        "attack_issued": 471,
+        "attack_rejection_rate": 0.13736263736263737,
+        "attack_rejections": 75,
+        "combat_spells": 253,
+        "completed_fights": 388,
+        "death_recovery_metric_quality": "state_observer_counter",
+        "deaths": 1,
+        "event_date": "2026-08-02",
+        "handoff_queue_max_ms": 836630.0,
+        "handoff_queue_p95_ms": 836630.0,
+        "job_abilities": 0,
+        "proactive_engagements": 393,
+        "reactive_engagements": 78,
+        "recoveries": 32,
+        "target_cycle_errors": 41,
+        "weapon_skills": 184
+      },
+      {
+        "aggro_response_max_ms": null,
+        "aggro_response_p95_ms": null,
+        "attack_issued": 186,
+        "attack_rejection_rate": 0.1308411214953271,
+        "attack_rejections": 28,
+        "combat_spells": 66,
+        "completed_fights": 155,
+        "death_recovery_metric_quality": "state_observer_counter",
+        "deaths": 0,
+        "event_date": "2026-08-03",
+        "handoff_queue_max_ms": 981634.0,
+        "handoff_queue_p95_ms": 737212.8999999993,
+        "job_abilities": 0,
+        "proactive_engagements": 145,
+        "reactive_engagements": 41,
+        "recoveries": 1,
+        "target_cycle_errors": 5,
+        "weapon_skills": 187
+      },
+      {
+        "aggro_response_max_ms": null,
+        "aggro_response_p95_ms": null,
+        "attack_issued": 8,
+        "attack_rejection_rate": 0.38461538461538464,
+        "attack_rejections": 5,
+        "combat_spells": 1,
+        "completed_fights": 3,
+        "death_recovery_metric_quality": "state_observer_counter",
+        "deaths": 0,
+        "event_date": "2026-08-04",
+        "handoff_queue_max_ms": 16803.0,
+        "handoff_queue_p95_ms": 16803.0,
+        "job_abilities": 0,
+        "proactive_engagements": 7,
+        "reactive_engagements": 1,
+        "recoveries": 0,
+        "target_cycle_errors": 0,
+        "weapon_skills": 0
       }
     ],
     "commit_performance": [
@@ -280,13 +393,13 @@
         "supervisor_errors": 0
       },
       {
-        "attack_rejection_rate": 0.14656290531776914,
-        "completed_fights": 509,
+        "attack_rejection_rate": 0.15239154616240266,
+        "completed_fights": 587,
         "first_event_date": "2026-07-30",
         "git_sha_provenance": "observed_at_ingestion",
         "last_event_date": "2026-07-31",
-        "mcp_failure_rate": 0.005226011529551209,
-        "mcp_operations": 18561,
+        "mcp_failure_rate": 0.005917437655567557,
+        "mcp_operations": 21293,
         "navigation_failures": 46,
         "source_git_sha": "650ae7c9",
         "supervisor_errors": 1
@@ -350,16 +463,100 @@
         "navigation_failures": 0,
         "source_git_sha": "fcc940c9",
         "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": 0.1523417395779722,
+        "completed_fights": 1315,
+        "first_event_date": "2026-07-31",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-02",
+        "mcp_failure_rate": 0.005449223147939653,
+        "mcp_operations": 44410,
+        "navigation_failures": 6,
+        "source_git_sha": "881e8f72",
+        "supervisor_errors": 6
+      },
+      {
+        "attack_rejection_rate": 0.09826589595375723,
+        "completed_fights": 135,
+        "first_event_date": "2026-08-03",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-03",
+        "mcp_failure_rate": 0.0013796909492273732,
+        "mcp_operations": 3624,
+        "navigation_failures": 0,
+        "source_git_sha": "6e83fab9",
+        "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": 0.2682926829268293,
+        "completed_fights": 20,
+        "first_event_date": "2026-08-03",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-03",
+        "mcp_failure_rate": 0.013142174432497013,
+        "mcp_operations": 837,
+        "navigation_failures": 0,
+        "source_git_sha": "adf909b8",
+        "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": 0.3333333333333333,
+        "completed_fights": 1,
+        "first_event_date": "2026-08-04",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-04",
+        "mcp_failure_rate": 0.0,
+        "mcp_operations": 76,
+        "navigation_failures": 0,
+        "source_git_sha": "5a9d793a",
+        "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": null,
+        "completed_fights": 0,
+        "first_event_date": "2026-08-04",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-04",
+        "mcp_failure_rate": 0.0,
+        "mcp_operations": 8,
+        "navigation_failures": 0,
+        "source_git_sha": "66dac12e",
+        "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": 0.4,
+        "completed_fights": 2,
+        "first_event_date": "2026-08-04",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-04",
+        "mcp_failure_rate": 0.020833333333333332,
+        "mcp_operations": 240,
+        "navigation_failures": 0,
+        "source_git_sha": "a01a2980",
+        "supervisor_errors": 0
+      },
+      {
+        "attack_rejection_rate": null,
+        "completed_fights": 0,
+        "first_event_date": "2026-08-04",
+        "git_sha_provenance": "observed_at_ingestion",
+        "last_event_date": "2026-08-04",
+        "mcp_failure_rate": 0.06413301662707839,
+        "mcp_operations": 421,
+        "navigation_failures": 0,
+        "source_git_sha": "ef3b862d",
+        "supervisor_errors": 0
       }
     ],
     "data_quality": [
       {
-        "bronze_rows": 66847,
-        "distinct_event_ids": 66847,
+        "bronze_rows": 123147,
+        "distinct_event_ids": 123147,
         "duplicate_event_ids": 0,
         "earliest_event_time": "2026-07-25 17:41:07.588-04",
-        "latest_event_time": "2026-07-31 09:57:21.757-04",
-        "latest_ingested_at": "2026-07-31 10:05:44.111919-04",
+        "latest_event_time": "2026-08-04 14:13:55.57-04",
+        "latest_ingested_at": "2026-08-04 15:06:13.985784-04",
         "latest_session_malformed_rows": 0,
         "latest_session_reconciled": true,
         "latest_session_valid_rows": 0,
@@ -368,12 +565,26 @@
         "source": "agent_actions"
       },
       {
-        "bronze_rows": 44124,
-        "distinct_event_ids": 44124,
+        "bronze_rows": 7,
+        "distinct_event_ids": 7,
+        "duplicate_event_ids": 0,
+        "earliest_event_time": "2026-07-30 17:15:22.133-04",
+        "latest_event_time": "2026-07-30 18:20:51.768-04",
+        "latest_ingested_at": "2026-08-11 06:07:41.303117-04",
+        "latest_session_malformed_rows": 0,
+        "latest_session_reconciled": true,
+        "latest_session_valid_rows": 0,
+        "null_event_ids": 0,
+        "null_event_times": 0,
+        "source": "agent_usage"
+      },
+      {
+        "bronze_rows": 85106,
+        "distinct_event_ids": 85106,
         "duplicate_event_ids": 0,
         "earliest_event_time": "2026-07-28 16:00:32.716-04",
-        "latest_event_time": "2026-07-31 09:57:21.77-04",
-        "latest_ingested_at": "2026-07-31 10:05:44.111919-04",
+        "latest_event_time": "2026-08-04 14:13:55.595-04",
+        "latest_ingested_at": "2026-08-04 15:06:13.985784-04",
         "latest_session_malformed_rows": 0,
         "latest_session_reconciled": true,
         "latest_session_valid_rows": 0,
@@ -396,12 +607,12 @@
         "source": "navigation"
       },
       {
-        "bronze_rows": 172,
-        "distinct_event_ids": 172,
+        "bronze_rows": 309,
+        "distinct_event_ids": 309,
         "duplicate_event_ids": 0,
         "earliest_event_time": "2026-07-30 12:18:09.006675-04",
-        "latest_event_time": "2026-07-31 10:07:09.141525-04",
-        "latest_ingested_at": "2026-07-31 10:07:09.141525-04",
+        "latest_event_time": "2026-08-11 06:13:07.513664-04",
+        "latest_ingested_at": "2026-08-11 06:13:07.513664-04",
         "latest_session_malformed_rows": 0,
         "latest_session_reconciled": true,
         "latest_session_valid_rows": 0,
@@ -412,184 +623,274 @@
     ],
     "mcp_operations": [
       {
-        "duration_max_ms": 199.0,
-        "duration_p95_ms": 89.19999999999999,
-        "failed_operations": 16,
+        "duration_max_ms": 265.0,
+        "duration_p95_ms": 89.99999999999999,
+        "failed_operations": 18,
         "operation": "enable_control",
-        "operation_count": 18899,
-        "success_rate": 0.9991533943594899,
-        "successful_operations": 18883
+        "operation_count": 36778,
+        "success_rate": 0.9995105769753657,
+        "successful_operations": 36760
       },
       {
         "duration_max_ms": 3005.0,
-        "duration_p95_ms": 94.5,
-        "failed_operations": 175,
+        "duration_p95_ms": 105.0,
+        "failed_operations": 250,
         "operation": "gameplay_command",
-        "operation_count": 12152,
-        "success_rate": 0.9855990783410138,
-        "successful_operations": 11977
+        "operation_count": 21189,
+        "success_rate": 0.9882014252678276,
+        "successful_operations": 20939
       },
       {
         "duration_max_ms": 691.0,
         "duration_p95_ms": 87.89999999999999,
-        "failed_operations": 184,
+        "failed_operations": 261,
         "operation": "target_entity",
-        "operation_count": 7149,
-        "success_rate": 0.9742621345642747,
-        "successful_operations": 6965
+        "operation_count": 12636,
+        "success_rate": 0.9793447293447294,
+        "successful_operations": 12375
       },
       {
-        "duration_max_ms": 205.0,
+        "duration_max_ms": 211.0,
         "duration_p95_ms": 94.34999999999998,
         "failed_operations": 0,
         "operation": "clear_target",
-        "operation_count": 6811,
+        "operation_count": 12234,
         "success_rate": 1.0,
-        "successful_operations": 6811
+        "successful_operations": 12234
+      },
+      {
+        "duration_max_ms": 205.0,
+        "duration_p95_ms": 111.19999999999996,
+        "failed_operations": 29,
+        "operation": "service_teleport",
+        "operation_count": 10552,
+        "success_rate": 0.9972517058377559,
+        "successful_operations": 10523
       },
       {
         "duration_max_ms": 1483.0,
         "duration_p95_ms": 401.9999999999961,
-        "failed_operations": 50,
+        "failed_operations": 88,
         "operation": "menu_input",
-        "operation_count": 4987,
-        "success_rate": 0.9899739322237818,
-        "successful_operations": 4937
-      },
-      {
-        "duration_max_ms": 192.0,
-        "duration_p95_ms": 111.19999999999996,
-        "failed_operations": 22,
-        "operation": "service_teleport",
-        "operation_count": 4255,
-        "success_rate": 0.9948296122209166,
-        "successful_operations": 4233
+        "operation_count": 6391,
+        "success_rate": 0.9862306368330465,
+        "successful_operations": 6303
       },
       {
         "duration_max_ms": 2062.0,
-        "duration_p95_ms": 115.3999999999998,
-        "failed_operations": 15,
+        "duration_p95_ms": 354.0,
+        "failed_operations": 18,
         "operation": "emergency_stop",
-        "operation_count": 4063,
-        "success_rate": 0.9963081466896382,
-        "successful_operations": 4048
+        "operation_count": 6149,
+        "success_rate": 0.9970726947471134,
+        "successful_operations": 6131
       },
       {
-        "duration_max_ms": 140.0,
+        "duration_max_ms": 203.0,
         "duration_p95_ms": 82.75,
         "failed_operations": 0,
         "operation": "stop_movement",
-        "operation_count": 2853,
+        "operation_count": 5280,
         "success_rate": 1.0,
-        "successful_operations": 2853
+        "successful_operations": 5280
       },
       {
         "duration_max_ms": 211.0,
         "duration_p95_ms": 78.35,
-        "failed_operations": 104,
+        "failed_operations": 178,
         "operation": "set_goal_overlay",
-        "operation_count": 1774,
-        "success_rate": 0.9413754227733935,
-        "successful_operations": 1670
+        "operation_count": 3996,
+        "success_rate": 0.9554554554554554,
+        "successful_operations": 3818
       },
       {
         "duration_max_ms": 137.0,
         "duration_p95_ms": 130.0999999999999,
-        "failed_operations": 34,
+        "failed_operations": 50,
         "operation": "move_to_position",
-        "operation_count": 1715,
-        "success_rate": 0.9801749271137026,
-        "successful_operations": 1681
+        "operation_count": 2048,
+        "success_rate": 0.9755859375,
+        "successful_operations": 1998
       },
       {
-        "duration_max_ms": 135.0,
+        "duration_max_ms": 142.0,
+        "duration_p95_ms": 119.0,
+        "failed_operations": 5,
+        "operation": "move_inventory_item",
+        "operation_count": 1238,
+        "success_rate": 0.9959612277867528,
+        "successful_operations": 1233
+      },
+      {
+        "duration_max_ms": 138.0,
         "duration_p95_ms": 80.0,
         "failed_operations": 0,
         "operation": "move_to_entity",
-        "operation_count": 557,
+        "operation_count": 905,
         "success_rate": 1.0,
-        "successful_operations": 557
+        "successful_operations": 905
+      },
+      {
+        "duration_max_ms": 129.0,
+        "duration_p95_ms": 78.19999999999999,
+        "failed_operations": 7,
+        "operation": "buy_vendor_item",
+        "operation_count": 901,
+        "success_rate": 0.9922308546059934,
+        "successful_operations": 894
       },
       {
         "duration_max_ms": 150.0,
         "duration_p95_ms": 125.0,
-        "failed_operations": 154,
+        "failed_operations": 218,
         "operation": "interact",
-        "operation_count": 454,
-        "success_rate": 0.6607929515418502,
-        "successful_operations": 300
+        "operation_count": 682,
+        "success_rate": 0.6803519061583577,
+        "successful_operations": 464
       },
       {
-        "duration_max_ms": 80.0,
-        "duration_p95_ms": 79.05,
+        "duration_max_ms": 82.0,
+        "duration_p95_ms": 73.05,
         "failed_operations": 0,
-        "operation": "move_inventory_item",
-        "operation_count": 284,
+        "operation": "sell_inventory_item",
+        "operation_count": 421,
         "success_rate": 1.0,
-        "successful_operations": 284
+        "successful_operations": 421
       },
       {
         "duration_max_ms": 92.0,
         "duration_p95_ms": 76.59999999999998,
-        "failed_operations": 114,
+        "failed_operations": 178,
         "operation": "set_activity_feed",
-        "operation_count": 256,
-        "success_rate": 0.5546875,
-        "successful_operations": 142
+        "operation_count": 384,
+        "success_rate": 0.5364583333333334,
+        "successful_operations": 206
+      },
+      {
+        "duration_max_ms": 122.0,
+        "duration_p95_ms": 109.39999999999998,
+        "failed_operations": 0,
+        "operation": "set_heading",
+        "operation_count": 314,
+        "success_rate": 1.0,
+        "successful_operations": 314
       },
       {
         "duration_max_ms": 3122.0,
         "duration_p95_ms": 1557.0,
         "failed_operations": 0,
         "operation": "directional_input",
-        "operation_count": 228,
+        "operation_count": 230,
         "success_rate": 1.0,
-        "successful_operations": 228
-      },
-      {
-        "duration_max_ms": 73.0,
-        "duration_p95_ms": 69.94999999999999,
-        "failed_operations": 0,
-        "operation": "set_heading",
-        "operation_count": 191,
-        "success_rate": 1.0,
-        "successful_operations": 191
-      },
-      {
-        "duration_max_ms": 71.0,
-        "duration_p95_ms": 70.0,
-        "failed_operations": 0,
-        "operation": "sell_inventory_item",
-        "operation_count": 107,
-        "success_rate": 1.0,
-        "successful_operations": 107
+        "successful_operations": 230
       },
       {
         "duration_max_ms": 69.0,
         "duration_p95_ms": 68.1,
         "failed_operations": 2,
         "operation": "start_roe_objective",
-        "operation_count": 57,
-        "success_rate": 0.9649122807017544,
-        "successful_operations": 55
+        "operation_count": 121,
+        "success_rate": 0.9834710743801653,
+        "successful_operations": 119
+      },
+      {
+        "duration_max_ms": 75.0,
+        "duration_p95_ms": 72.45,
+        "failed_operations": 0,
+        "operation": "private_server_rdm_spell_grant",
+        "operation_count": 102,
+        "success_rate": 1.0,
+        "successful_operations": 102
+      },
+      {
+        "duration_max_ms": 96.0,
+        "duration_p95_ms": 78.19999999999999,
+        "failed_operations": 1,
+        "operation": "private_server_vendor_transaction",
+        "operation_count": 102,
+        "success_rate": 0.9901960784313726,
+        "successful_operations": 101
       },
       {
         "duration_max_ms": 92.0,
         "duration_p95_ms": 86.8,
         "failed_operations": 1,
         "operation": "change_job",
-        "operation_count": 33,
-        "success_rate": 0.9696969696969697,
-        "successful_operations": 32
+        "operation_count": 99,
+        "success_rate": 0.98989898989899,
+        "successful_operations": 98
       },
       {
-        "duration_max_ms": 80.0,
-        "duration_p95_ms": 78.19999999999999,
-        "failed_operations": 2,
-        "operation": "buy_vendor_item",
-        "operation_count": 15,
-        "success_rate": 0.8666666666666667,
-        "successful_operations": 13
+        "duration_max_ms": 71.0,
+        "duration_p95_ms": 68.7,
+        "failed_operations": 3,
+        "operation": "private_server_bastok_mission",
+        "operation_count": 87,
+        "success_rate": 0.9655172413793104,
+        "successful_operations": 84
+      },
+      {
+        "duration_max_ms": 102.0,
+        "duration_p95_ms": 83.8,
+        "failed_operations": 1,
+        "operation": "fishing_bot_start",
+        "operation_count": 74,
+        "success_rate": 0.9864864864864865,
+        "successful_operations": 73
+      },
+      {
+        "duration_max_ms": 67.0,
+        "duration_p95_ms": 63.699999999999996,
+        "failed_operations": 0,
+        "operation": "cancel_new_adventurer_status",
+        "operation_count": 59,
+        "success_rate": 1.0,
+        "successful_operations": 59
+      },
+      {
+        "duration_max_ms": 68.0,
+        "duration_p95_ms": 65.8,
+        "failed_operations": 0,
+        "operation": "private_server_rdm_spell",
+        "operation_count": 46,
+        "success_rate": 1.0,
+        "successful_operations": 46
+      },
+      {
+        "duration_max_ms": 67.0,
+        "duration_p95_ms": 66.3,
+        "failed_operations": 0,
+        "operation": "private_server_reload_agentspell",
+        "operation_count": 36,
+        "success_rate": 1.0,
+        "successful_operations": 36
+      },
+      {
+        "duration_max_ms": 70.0,
+        "duration_p95_ms": 66.5,
+        "failed_operations": 0,
+        "operation": "trade_npc_item_stack",
+        "operation_count": 36,
+        "success_rate": 1.0,
+        "successful_operations": 36
+      },
+      {
+        "duration_max_ms": 79.0,
+        "duration_p95_ms": 79.0,
+        "failed_operations": 0,
+        "operation": "fishing_bot_stop",
+        "operation_count": 30,
+        "success_rate": 1.0,
+        "successful_operations": 30
+      },
+      {
+        "duration_max_ms": 68.0,
+        "duration_p95_ms": 68.0,
+        "failed_operations": 0,
+        "operation": "private_server_rdm30_gear",
+        "operation_count": 18,
+        "success_rate": 1.0,
+        "successful_operations": 18
       },
       {
         "duration_max_ms": 70.0,
@@ -608,6 +909,24 @@
         "operation_count": 2,
         "success_rate": 1.0,
         "successful_operations": 2
+      },
+      {
+        "duration_max_ms": 0.0,
+        "duration_p95_ms": 0.0,
+        "failed_operations": 0,
+        "operation": "private_server_nm_reposition",
+        "operation_count": 1,
+        "success_rate": 1.0,
+        "successful_operations": 1
+      },
+      {
+        "duration_max_ms": 66.0,
+        "duration_p95_ms": 66.0,
+        "failed_operations": 0,
+        "operation": "trade_maat_genkai_items",
+        "operation_count": 1,
+        "success_rate": 1.0,
+        "successful_operations": 1
       }
     ],
     "navigation_daily": [
@@ -668,15 +987,71 @@
         "zone_transitions": 8
       },
       {
-        "camp_relocations": 11,
+        "camp_relocations": 75,
         "collision_probe_success_rate": null,
         "collision_probes": 0,
         "event_date": "2026-07-31",
-        "line_of_sight_nudges": 38,
+        "line_of_sight_nudges": 88,
         "navigation_failures": 46,
-        "navigation_retries": 130,
+        "navigation_retries": 452,
         "partial_progress_probes": 0,
-        "service_teleport_operations": 1100,
+        "service_teleport_operations": 1371,
+        "stalled_probes": 0,
+        "successful_collision_probes": 0,
+        "zone_transitions": 2
+      },
+      {
+        "camp_relocations": 44,
+        "collision_probe_success_rate": null,
+        "collision_probes": 0,
+        "event_date": "2026-08-01",
+        "line_of_sight_nudges": 38,
+        "navigation_failures": 3,
+        "navigation_retries": 220,
+        "partial_progress_probes": 0,
+        "service_teleport_operations": 915,
+        "stalled_probes": 0,
+        "successful_collision_probes": 0,
+        "zone_transitions": 2
+      },
+      {
+        "camp_relocations": 1,
+        "collision_probe_success_rate": null,
+        "collision_probes": 0,
+        "event_date": "2026-08-02",
+        "line_of_sight_nudges": 41,
+        "navigation_failures": 3,
+        "navigation_retries": 177,
+        "partial_progress_probes": 0,
+        "service_teleport_operations": 3717,
+        "stalled_probes": 0,
+        "successful_collision_probes": 0,
+        "zone_transitions": 0
+      },
+      {
+        "camp_relocations": 40,
+        "collision_probe_success_rate": null,
+        "collision_probes": 0,
+        "event_date": "2026-08-03",
+        "line_of_sight_nudges": 17,
+        "navigation_failures": 0,
+        "navigation_retries": 105,
+        "partial_progress_probes": 0,
+        "service_teleport_operations": 134,
+        "stalled_probes": 0,
+        "successful_collision_probes": 0,
+        "zone_transitions": 0
+      },
+      {
+        "camp_relocations": 50,
+        "collision_probe_success_rate": null,
+        "collision_probes": 0,
+        "event_date": "2026-08-04",
+        "line_of_sight_nudges": 3,
+        "navigation_failures": 0,
+        "navigation_retries": 4,
+        "partial_progress_probes": 0,
+        "service_teleport_operations": 30,
         "stalled_probes": 0,
         "successful_collision_probes": 0,
         "zone_transitions": 0
@@ -697,7 +1072,7 @@
       {
         "cooldown_opens_at": null,
         "cooldown_remaining_seconds": null,
-        "data_quality": "not_observed",
+        "data_quality": "recorded_defeat_only",
         "display_name": "Jaggedy-Eared Jack",
         "effective_chance_percent": null,
         "effective_cooldown_seconds": null,
@@ -706,7 +1081,7 @@
         "image_width": 274,
         "is_primed": null,
         "is_spawned": null,
-        "last_observed_kill_at": null,
+        "last_observed_kill_at": "2026-08-02T07:15:33.575000+00:00",
         "last_observed_status": null,
         "next_lottery_opportunity_at": null,
         "nm_key": "jaggedy-eared-jack",
@@ -714,7 +1089,7 @@
         "placeholder": "Forest Hare",
         "placeholder_status": "unknown",
         "profile_url": "https://ffxiclopedia.fandom.com/wiki/Jaggedy-Eared_Jack",
-        "recorded_defeat_count": 0,
+        "recorded_defeat_count": 3,
         "rule_kind": "lottery",
         "rule_source_url": "https://github.com/LandSandBoat/server/blob/a7d4c3c05d4d37b743cce6f058195bd660244d7f/scripts/zones/West_Ronfaure/mobs/Forest_Hare.lua",
         "script_default_chance_percent": 9,
@@ -790,7 +1165,7 @@
         "image_width": 368,
         "is_primed": null,
         "is_spawned": null,
-        "last_observed_kill_at": "2026-07-31T13:49:07.663000+00:00",
+        "last_observed_kill_at": "2026-07-31T20:50:09.973000+00:00",
         "last_observed_status": null,
         "next_lottery_opportunity_at": null,
         "nm_key": "leaping-lizzy",
@@ -798,7 +1173,7 @@
         "placeholder": "Rock Lizard",
         "placeholder_status": "unknown",
         "profile_url": "https://ffxiclopedia.fandom.com/wiki/Leaping_Lizzy",
-        "recorded_defeat_count": 4,
+        "recorded_defeat_count": 5,
         "rule_kind": "lottery",
         "rule_source_url": "https://github.com/LandSandBoat/server/blob/a7d4c3c05d4d37b743cce6f058195bd660244d7f/scripts/zones/South_Gustaberg/mobs/Rock_Lizard.lua",
         "script_default_chance_percent": 10,
@@ -818,7 +1193,7 @@
         "image_width": 123,
         "is_primed": null,
         "is_spawned": null,
-        "last_observed_kill_at": "2026-07-31T13:17:00.851000+00:00",
+        "last_observed_kill_at": null,
         "last_observed_status": null,
         "next_lottery_opportunity_at": null,
         "nm_key": "stinging-sophie",
@@ -826,7 +1201,7 @@
         "placeholder": "Maneating Hornet",
         "placeholder_status": "unknown",
         "profile_url": "https://ffxiclopedia.fandom.com/wiki/Stinging_Sophie",
-        "recorded_defeat_count": 2,
+        "recorded_defeat_count": 6,
         "rule_kind": "lottery",
         "rule_source_url": "https://github.com/LandSandBoat/server/blob/a7d4c3c05d4d37b743cce6f058195bd660244d7f/scripts/zones/North_Gustaberg/mobs/Maneating_Hornet.lua",
         "script_default_chance_percent": 5,
@@ -902,7 +1277,7 @@
         "image_width": 500,
         "is_primed": null,
         "is_spawned": null,
-        "last_observed_kill_at": "2026-07-31T13:44:00.875000+00:00",
+        "last_observed_kill_at": "2026-08-02T12:37:01.842000+00:00",
         "last_observed_status": null,
         "next_lottery_opportunity_at": null,
         "nm_key": "valkurm-emperor",
@@ -910,7 +1285,7 @@
         "placeholder": "Damselfly",
         "placeholder_status": "unknown",
         "profile_url": "https://ffxiclopedia.fandom.com/wiki/Valkurm_Emperor",
-        "recorded_defeat_count": 2,
+        "recorded_defeat_count": 12,
         "rule_kind": "lottery",
         "rule_source_url": "https://github.com/LandSandBoat/server/blob/a7d4c3c05d4d37b743cce6f058195bd660244d7f/scripts/zones/Valkurm_Dunes/mobs/Damselfly.lua",
         "script_default_chance_percent": 10,
@@ -1287,25 +1662,105 @@
         "zone_transitions": 8
       },
       {
-        "completed_fights": 266,
+        "completed_fights": 885,
         "event_date": "2026-07-31",
-        "exp_earned": 29122,
+        "exp_earned": 65254,
         "exp_metric_quality": "state_observer_counter",
         "maximum_level_reached": 40,
         "objective_milestones": 0,
         "target_levels_reached": 1,
+        "zone_transitions": 2
+      },
+      {
+        "completed_fights": 386,
+        "event_date": "2026-08-01",
+        "exp_earned": 35211,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": 40,
+        "objective_milestones": 0,
+        "target_levels_reached": 1,
+        "zone_transitions": 2
+      },
+      {
+        "completed_fights": 388,
+        "event_date": "2026-08-02",
+        "exp_earned": 20541,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": 50,
+        "objective_milestones": 0,
+        "target_levels_reached": 2,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 155,
+        "event_date": "2026-08-03",
+        "exp_earned": 42754,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": 55,
+        "objective_milestones": 0,
+        "target_levels_reached": 1,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 3,
+        "event_date": "2026-08-04",
+        "exp_earned": 3960,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": null,
+        "objective_milestones": 0,
+        "target_levels_reached": 0,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 0,
+        "event_date": "2026-08-05",
+        "exp_earned": 0,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": null,
+        "objective_milestones": 0,
+        "target_levels_reached": 0,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 0,
+        "event_date": "2026-08-08",
+        "exp_earned": 0,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": null,
+        "objective_milestones": 0,
+        "target_levels_reached": 0,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 0,
+        "event_date": "2026-08-09",
+        "exp_earned": 0,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": null,
+        "objective_milestones": 0,
+        "target_levels_reached": 0,
+        "zone_transitions": 0
+      },
+      {
+        "completed_fights": 0,
+        "event_date": "2026-08-11",
+        "exp_earned": 0,
+        "exp_metric_quality": "state_observer_counter",
+        "maximum_level_reached": null,
+        "objective_milestones": 0,
+        "target_levels_reached": 0,
         "zone_transitions": 0
       }
     ],
     "progression_current": [
       {
-        "elapsed_seconds": 2318,
-        "lease_exp_earned": 180,
-        "lease_exp_per_active_hour": 279.5513373597929,
+        "elapsed_seconds": 3048,
+        "lease_exp_earned": 0,
+        "lease_exp_per_active_hour": 0.0,
         "lease_gil_earned": 0,
         "lease_gil_per_active_hour": 0.0,
         "metric_quality": "idle_interval",
-        "observed_at": "2026-07-31 10:07:09.141525-04"
+        "observed_at": "2026-08-11 06:13:07.513664-04"
       }
     ],
     "progression_velocity": [
@@ -1358,6 +1813,54 @@
         "period_start": "2026-07-31 09:00:00-04"
       },
       {
+        "active_seconds": 583,
+        "exp_earned": 0,
+        "exp_per_active_hour": 0.0,
+        "gil_earned": 54,
+        "gil_per_active_hour": 333.4476843910806,
+        "is_complete": true,
+        "observed_intervals": 1,
+        "period_end": "2026-07-31 16:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-07-31 15:00:00-04"
+      },
+      {
+        "active_seconds": 477,
+        "exp_earned": 0,
+        "exp_per_active_hour": 0.0,
+        "gil_earned": 0,
+        "gil_per_active_hour": 0.0,
+        "is_complete": true,
+        "observed_intervals": 1,
+        "period_end": "2026-07-31 19:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-07-31 18:00:00-04"
+      },
+      {
+        "active_seconds": 842,
+        "exp_earned": 3264,
+        "exp_per_active_hour": 13955.344418052257,
+        "gil_earned": 0,
+        "gil_per_active_hour": 0.0,
+        "is_complete": true,
+        "observed_intervals": 3,
+        "period_end": "2026-08-02 14:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-08-02 13:00:00-04"
+      },
+      {
+        "active_seconds": 441,
+        "exp_earned": 0,
+        "exp_per_active_hour": 0.0,
+        "gil_earned": 0,
+        "gil_per_active_hour": 0.0,
+        "is_complete": true,
+        "observed_intervals": 1,
+        "period_end": "2026-08-04 16:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-08-04 15:00:00-04"
+      },
+      {
         "active_seconds": 2840,
         "exp_earned": 5729,
         "exp_per_active_hour": 7262.112676056338,
@@ -1370,32 +1873,162 @@
         "period_start": "2026-07-30 00:00:00-04"
       },
       {
-        "active_seconds": 163,
+        "active_seconds": 1223,
         "exp_earned": 0,
         "exp_per_active_hour": 0.0,
-        "gil_earned": 0,
-        "gil_per_active_hour": 0.0,
-        "is_complete": false,
-        "observed_intervals": 1,
+        "gil_earned": 54,
+        "gil_per_active_hour": 158.9533932951758,
+        "is_complete": true,
+        "observed_intervals": 3,
         "period_end": "2026-08-01 00:00:00-04",
         "period_grain": "day",
         "period_start": "2026-07-31 00:00:00-04"
       },
       {
-        "active_seconds": 3003,
-        "exp_earned": 5729,
-        "exp_per_active_hour": 6867.932067932068,
+        "active_seconds": 842,
+        "exp_earned": 3264,
+        "exp_per_active_hour": 13955.344418052257,
         "gil_earned": 0,
         "gil_per_active_hour": 0.0,
-        "is_complete": false,
-        "observed_intervals": 95,
+        "is_complete": true,
+        "observed_intervals": 3,
+        "period_end": "2026-08-03 00:00:00-04",
+        "period_grain": "day",
+        "period_start": "2026-08-02 00:00:00-04"
+      },
+      {
+        "active_seconds": 441,
+        "exp_earned": 0,
+        "exp_per_active_hour": 0.0,
+        "gil_earned": 0,
+        "gil_per_active_hour": 0.0,
+        "is_complete": true,
+        "observed_intervals": 1,
+        "period_end": "2026-08-05 00:00:00-04",
+        "period_grain": "day",
+        "period_start": "2026-08-04 00:00:00-04"
+      },
+      {
+        "active_seconds": 4905,
+        "exp_earned": 8993,
+        "exp_per_active_hour": 6600.366972477064,
+        "gil_earned": 54,
+        "gil_per_active_hour": 39.63302752293578,
+        "is_complete": true,
+        "observed_intervals": 100,
         "period_end": "2026-08-03 00:00:00-04",
         "period_grain": "week",
         "period_start": "2026-07-27 00:00:00-04"
+      },
+      {
+        "active_seconds": 441,
+        "exp_earned": 0,
+        "exp_per_active_hour": 0.0,
+        "gil_earned": 0,
+        "gil_per_active_hour": 0.0,
+        "is_complete": true,
+        "observed_intervals": 1,
+        "period_end": "2026-08-10 00:00:00-04",
+        "period_grain": "week",
+        "period_start": "2026-08-03 00:00:00-04"
+      }
+    ],
+    "token_efficiency": [
+      {
+        "completed_fights": 11,
+        "elapsed_seconds": 2056,
+        "exp_earned": 744,
+        "exp_per_100k_tokens": 202.167320630849,
+        "gil_earned": 0,
+        "gil_per_100k_tokens": 0.0,
+        "is_complete": true,
+        "metric_quality": "measured_with_progression_overlap",
+        "model": "ChatGPT 5.6 Sol",
+        "observed_intervals": 5,
+        "period_end": "2026-07-30 18:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-07-30 17:00:00-04",
+        "tokens_consumed": 368012,
+        "tokens_per_1000_exp": 494639.7849462366,
+        "tokens_per_1000_gil": null,
+        "tokens_per_fight": 33455.63636363636,
+        "tokens_per_hour": 644378.9883268483
+      },
+      {
+        "completed_fights": 8,
+        "elapsed_seconds": 1873,
+        "exp_earned": null,
+        "exp_per_100k_tokens": null,
+        "gil_earned": null,
+        "gil_per_100k_tokens": null,
+        "is_complete": true,
+        "metric_quality": "measured_with_fight_overlap",
+        "model": "ChatGPT 5.6 Sol",
+        "observed_intervals": 1,
+        "period_end": "2026-07-30 19:00:00-04",
+        "period_grain": "hour",
+        "period_start": "2026-07-30 18:00:00-04",
+        "tokens_consumed": 193365,
+        "tokens_per_1000_exp": null,
+        "tokens_per_1000_gil": null,
+        "tokens_per_fight": 24170.625,
+        "tokens_per_hour": 371657.2343833422
+      },
+      {
+        "completed_fights": 19,
+        "elapsed_seconds": 3929,
+        "exp_earned": 744,
+        "exp_per_100k_tokens": 132.5312579603368,
+        "gil_earned": 0,
+        "gil_per_100k_tokens": 0.0,
+        "is_complete": true,
+        "metric_quality": "measured_with_progression_overlap",
+        "model": "ChatGPT 5.6 Sol",
+        "observed_intervals": 6,
+        "period_end": "2026-07-31 00:00:00-04",
+        "period_grain": "day",
+        "period_start": "2026-07-30 00:00:00-04",
+        "tokens_consumed": 561377,
+        "tokens_per_1000_exp": 754538.9784946237,
+        "tokens_per_1000_gil": null,
+        "tokens_per_fight": 29546.157894736843,
+        "tokens_per_hour": 514369.3560702469
+      },
+      {
+        "completed_fights": 19,
+        "elapsed_seconds": 3929,
+        "exp_earned": 744,
+        "exp_per_100k_tokens": 132.5312579603368,
+        "gil_earned": 0,
+        "gil_per_100k_tokens": 0.0,
+        "is_complete": true,
+        "metric_quality": "measured_with_progression_overlap",
+        "model": "ChatGPT 5.6 Sol",
+        "observed_intervals": 6,
+        "period_end": "2026-08-03 00:00:00-04",
+        "period_grain": "week",
+        "period_start": "2026-07-27 00:00:00-04",
+        "tokens_consumed": 561377,
+        "tokens_per_1000_exp": 754538.9784946237,
+        "tokens_per_1000_gil": null,
+        "tokens_per_fight": 29546.157894736843,
+        "tokens_per_hour": 514369.3560702469
+      }
+    ],
+    "token_usage_summary": [
+      {
+        "first_sample_at": "2026-07-30 17:15:22.133-04",
+        "last_sample_at": "2026-07-30 18:20:51.768-04",
+        "measurement_quality": "measured_checkpoint_delta",
+        "model": "ChatGPT 5.6 Sol",
+        "observed_seconds": 3929,
+        "sample_count": 7,
+        "tokens_consumed": 561377,
+        "tokens_per_hour": 514369.3560702469
       }
     ]
   },
-  "generated_at": "2026-07-31T14:23:15.707885+00:00",
+  "generated_at": "2026-08-11T10:13:11.497348+00:00",
   "metric_notes": {
     "deaths_recoveries": "Available only for state-observer-covered periods.",
     "exp_earned": "EXP trends use consecutive state-observer counter deltas; historical fight events have no EXP delta.",
@@ -1404,7 +2037,8 @@
     "job": "Unavailable in the current event and state contracts.",
     "nm_status": "NM state is a direct hourly map observation when available. Unknown and stale states are never converted into inferred eligibility. Script chance and cooldown values are reference defaults, not observed effective server settings. Recorded defeat counts and timestamps come from allowlisted supervisor fight-complete events and do not imply current spawn or lottery state.",
     "progression_velocity": "Per-active-hour rates divide summed counter deltas by summed supervisor elapsed-time deltas. Rates are never summed. Intervals with counter resets, non-positive active time, or observation gaps over 75 minutes are excluded.",
-    "teleport_dependency": "Service-teleport operation count is a proxy; event causality is unavailable."
+    "teleport_dependency": "Service-teleport operation count is a proxy; event causality is unavailable.",
+    "token_usage": "Token totals and rates use deltas between private cumulative checkpoints. Only aggregate deltas are published; absolute cumulative counters remain private. Efficiency ratios appear only where token and gameplay periods overlap."
   },
   "privacy": {
     "classification": "public_aggregate",
@@ -1413,5 +2047,5 @@
     "contains_raw_payloads": false,
     "git_shas_truncated": true
   },
-  "schema_version": 4
+  "schema_version": 6
 }
