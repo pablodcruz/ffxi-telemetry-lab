@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { TelemetryField } from "./telemetry-field";
 import { NmCarousel, type NmSnapshot } from "./nm-carousel";
 import {
   ProgressionRatePanel,
@@ -125,15 +124,20 @@ const sourceLabels: Record<string, string> = {
 };
 
 function sum<T>(rows: T[], select: (row: T) => number) {
-  return rows.reduce((total, row) => total + (select(row) || 0), 0);
+  // Empty or incomplete aggregates are not measured zeros.
+  if (!rows.length) return NaN;
+  return rows.reduce((total, row) => {
+    const value = select(row);
+    return Number.isFinite(value) ? total + value : NaN;
+  }, 0);
 }
 
 function formatNumber(value: number) {
-  return Math.round(value).toLocaleString("en-US");
+  return Number.isFinite(value) ? Math.round(value).toLocaleString("en-US") : "—";
 }
 
-function formatRate(value: number) {
-  return `${(value * 100).toFixed(2)}%`;
+function formatRate(value: number | null, digits = 2) {
+  return value !== null && Number.isFinite(value) ? `${(value * 100).toFixed(digits)}%` : "—";
 }
 
 function shortDate(value: string) {
@@ -152,6 +156,7 @@ function snapshotDate(value: string) {
   return date.toLocaleString("en-US", {
     month: "short",
     day: "numeric",
+    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/New_York",
@@ -164,6 +169,7 @@ function relativeAge(value: string, now: number) {
   if (!Number.isFinite(timestamp)) return "update time unavailable";
   const minutes = Math.max(0, Math.round((now - timestamp) / 60_000));
   if (minutes < 1) return "updated just now";
+  if (minutes >= 1440) return `updated ${Math.floor(minutes / 1440)}d ago`;
   if (minutes < 60) return `updated ${minutes}m ago`;
   const hours = Math.floor(minutes / 60);
   return `updated ${hours}h ${minutes % 60}m ago`;
@@ -286,7 +292,7 @@ export default function Home() {
   const qualityRows = snapshot.datasets.data_quality.map((row) => ({
     source: sourceLabels[row.source] ?? row.source,
     rows: formatNumber(row.bronze_rows),
-    malformed: row.latest_session_malformed_rows,
+    malformed: formatNumber(row.latest_session_malformed_rows),
     status: row.latest_session_reconciled
       ? row.source === "state_snapshot"
         ? "Observed"
@@ -308,7 +314,7 @@ export default function Home() {
     () =>
       combatRows.slice(-7).map((row) => ({
         day: shortDate(row.event_date),
-        rate: (row.attack_rejection_rate ?? 0) * 100,
+        rate: row.attack_rejection_rate,
         fights: row.completed_fights,
       })),
     [combatRows],
@@ -322,7 +328,7 @@ export default function Home() {
     return top.map((row) => ({
       name: row.operation,
       count: row.operation_count,
-      success: formatRate(row.success_rate ?? 0),
+      success: formatRate(row.operation_count > 0 ? row.success_rate : null),
       volume: (row.operation_count / maximum) * 100,
     }));
   }, [mcpRows]);
@@ -347,7 +353,8 @@ export default function Home() {
   const mcpOperations = sum(mcpRows, (row) => row.operation_count);
   const mcpSuccessful = sum(mcpRows, (row) => row.successful_operations);
   const mcpFailed = sum(mcpRows, (row) => row.failed_operations);
-  const mcpSuccessRate = mcpOperations > 0 ? mcpSuccessful / mcpOperations : 0;
+  const mcpSuccessRate = mcpOperations > 0 && Number.isFinite(mcpSuccessful)
+    ? mcpSuccessful / mcpOperations : null;
 
   const collisionProbes = sum(navigationRows, (row) => row.collision_probes);
   const collisionArrivals = sum(
@@ -360,17 +367,20 @@ export default function Home() {
   );
   const stalledProbes = sum(navigationRows, (row) => row.stalled_probes);
   const probeArrivalRate =
-    collisionProbes > 0 ? collisionArrivals / collisionProbes : 0;
+    collisionProbes > 0 ? collisionArrivals / collisionProbes : null;
+  const outcomesKnown = collisionProbes > 0 &&
+    collisionArrivals + partialProgress + stalledProbes === collisionProbes;
+  const arrivalEnd = outcomesKnown ? 100 * collisionArrivals / collisionProbes : 0;
+  const partialEnd = outcomesKnown ? 100 * (collisionArrivals + partialProgress) / collisionProbes : 0;
   const campRelocations = sum(navigationRows, (row) => row.camp_relocations);
   const zoneTransitions = sum(navigationRows, (row) => row.zone_transitions);
   const lineOfSightNudges = sum(
     navigationRows,
     (row) => row.line_of_sight_nudges,
   );
-  const teleportOperations = Math.max(
-    ...navigationRows.map((row) => row.service_teleport_operations || 0),
-    0,
-  );
+  const teleportOperations = navigationRows.length
+    ? Math.max(...navigationRows.map((row) => row.service_teleport_operations ?? NaN))
+    : NaN;
 
   const bronzeRows = sum(snapshot.datasets.data_quality, (row) => row.bronze_rows);
   const malformedRows = sum(
@@ -387,7 +397,7 @@ export default function Home() {
   );
   const peakFightDay = dailyFights.reduce(
     (peak, row) => (row.value > peak.value ? row : peak),
-    dailyFights[0] ?? { day: "Collecting", value: 0, height: 0 },
+    dailyFights[0] ?? { day: "Unavailable", value: NaN, height: 0 },
   );
   const peakFightIndex = Math.max(
     0,
@@ -398,16 +408,17 @@ export default function Home() {
     priorPeakDay && priorPeakDay.value > 0
       ? ((peakFightDay.value - priorPeakDay.value) / priorPeakDay.value) * 100
       : null;
-  const firstCombatRate = combatDays[0]?.rate ?? 0;
-  const latestCombatRate = combatDays.at(-1)?.rate ?? 0;
-  const rejectionDelta = latestCombatRate - firstCombatRate;
+  const firstCombatRate = combatDays[0]?.rate;
+  const latestCombatRate = combatDays.at(-1)?.rate;
+  const rejectionDelta = combatDays.length > 1 && firstCombatRate != null && latestCombatRate != null
+    ? (latestCombatRate - firstCombatRate) * 100 : null;
   const snapshotAge = now - new Date(snapshot.generated_at).getTime();
   const stale = Number.isFinite(snapshotAge) && snapshotAge > STALE_AFTER_MS;
   const coverageStart = snapshot.coverage?.earliest_event_time;
   const coverageEnd = snapshot.coverage?.latest_event_time;
   const coverageLabel =
     coverageStart && coverageEnd
-      ? `${shortDate(coverageStart.slice(0, 10))}–${shortDate(coverageEnd.slice(0, 10))}, 2026`
+      ? `${shortDate(coverageStart.slice(0, 10))}${coverageStart.slice(0, 4) !== coverageEnd.slice(0, 4) ? ", " + coverageStart.slice(0, 4) : ""} – ${shortDate(coverageEnd.slice(0, 10))}, ${coverageEnd.slice(0, 4)}`
       : "Coverage window unavailable";
 
   return (
@@ -438,100 +449,46 @@ export default function Home() {
         </a>
       </header>
 
-      <section className="hero" id="top">
-        <TelemetryField />
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-glow" aria-hidden="true" />
-
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="pulse-dot" aria-hidden="true" />
-            FFXI Agent Lab · Aggregate intelligence
-          </div>
-          <h1>
-            Autonomy,
-            <span>measured.</span>
-          </h1>
-          <p className="lede">
-            A public signal surface for autonomous progression, combat
-            reliability, navigation, and the MCP control plane.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#progression">
-              Enter telemetry <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              className="button button-secondary"
-              href="https://github.com/pablodcruz/ffxi-telemetry-lab"
-            >
-              Inspect the pipeline <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="privacy-line">
-            <span className="privacy-dot" />
-            No raw payloads, agent IDs, lease IDs, or full Git SHAs are
-            published.
-          </div>
+      <section className="overview section-shell" id="top">
+        <div className="overview-copy">
+          <div className="kicker">FFXI Agent Lab / Public aggregates</div>
+          <h1>Autonomy, <span>measured.</span></h1>
+          <p>Track progression, movement and reliability across the recorded event window.</p>
+          <dl>
+            <div><dt>Coverage</dt><dd>{coverageLabel}</dd></div>
+            <div><dt>Generated</dt><dd>{snapshotDate(snapshot.generated_at)}</dd></div>
+          </dl>
         </div>
-
-        <aside className="hero-terminal" aria-label="Telemetry session summary">
-          <div className="terminal-bar">
-            <div className="traffic-lights" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <span>telemetry-session / {snapshotDate(snapshot.generated_at)}</span>
-            <span>01</span>
+        <aside className="instrument" aria-label="MCP operation reliability">
+          <div className="dial">
+            <svg aria-hidden="true" viewBox="0 0 216 184">
+              <path d="M46 164a88 88 0 1 1 124 0" className="dial-track" />
+              {mcpSuccessRate !== null && (
+                <path d="M46 164a88 88 0 1 1 124 0" pathLength="100"
+                  strokeDasharray={`${mcpSuccessRate * 100} 100`} className="dial-value" />
+              )}
+              <path d="M37 173a101 101 0 1 1 142 0" className="dial-ticks" pathLength="80" strokeDasharray="0.3 1.7" />
+            </svg>
+            <div><strong>{formatRate(mcpSuccessRate)}</strong><span>Success rate</span></div>
           </div>
-          <div className="terminal-score">
-            <div className="score-orbit">
-              <span>{(mcpSuccessRate * 100).toFixed(2)}</span>
-              <small>%</small>
-            </div>
-            <div>
-              <span className="terminal-label">Control reliability</span>
-              <strong>{formatNumber(mcpSuccessful)} successful operations</strong>
-              <small>
-                {formatNumber(mcpOperations)} total · {formatNumber(mcpFailed)} failed
-              </small>
-            </div>
-          </div>
-          <div className="pipeline">
-            <div>
-              <span>01</span>
-              <i />
-              <strong>Source files</strong>
-              <small>Read only</small>
-            </div>
-            <div>
-              <span>02</span>
-              <i />
-              <strong>Bronze</strong>
-              <small>{bronzeRows.toLocaleString("en-US")} rows</small>
-            </div>
-            <div>
-              <span>03</span>
-              <i />
-              <strong>Gold</strong>
-              <small>dbt build passes</small>
-            </div>
-          </div>
-          <div className="terminal-status">
-            <span className="status-glyph" aria-hidden="true">↳</span>
-            <div>
-              <span>PUBLIC VIEW</span>
-              <strong>Aggregate snapshot verified</strong>
-            </div>
-            <i aria-hidden="true" />
+          <div className="readings">
+            <h2>MCP operations</h2>
+            <dl>
+              <div><dt>Total</dt><dd>{formatNumber(mcpOperations)}</dd></div>
+              <div><dt>Successful</dt><dd>{formatNumber(mcpSuccessful)}</dd></div>
+              <div><dt>Failed</dt><dd>{formatNumber(mcpFailed)}</dd></div>
+            </dl>
+            <a href="#operations">Inspect operations <span aria-hidden="true">↓</span></a>
           </div>
         </aside>
+      </section>
 
-        <div className="hero-meta" aria-label="Snapshot facts">
-          <span>{coverageLabel}</span>
-          <span>DuckDB · dbt · Parquet</span>
-          <span>Gameplay independent</span>
-        </div>
+      <section className="snapshot-line section-shell" aria-label="Snapshot status">
+        <strong data-warning={refreshState === "offline" || stale || !Number.isFinite(snapshotAge)}>
+          {refreshState === "offline" ? "Refresh failed" : refreshState === "refreshing" ? "Checking for updates" : "Snapshot refresh"}
+          {" · "}{snapshot === initialDashboardSnapshot ? "Bundled snapshot" : "Public feed"}
+        </strong>
+        <span>{stale && "Stale · "}{relativeAge(snapshot.generated_at, now)}</span>
       </section>
 
       <section className="metric-grid section-shell" aria-label="Headline telemetry metrics">
@@ -539,21 +496,21 @@ export default function Home() {
           index="01"
           label="Completed fights"
           value={formatNumber(completedFights)}
-          note="Authoritative events"
+          note="Recorded events"
           tone="acid"
         />
         <Metric
           index="02"
           label="MCP operations"
           value={formatNumber(mcpOperations)}
-          note={`${formatRate(mcpSuccessRate)} successful`}
+          note={mcpSuccessRate === null ? "Rate unavailable" : `${formatRate(mcpSuccessRate)} successful`}
           tone="violet"
         />
         <Metric
           index="03"
           label="Probe arrival rate"
-          value={`${(probeArrivalRate * 100).toFixed(1)}%`}
-          note={`${formatNumber(collisionArrivals)} of ${formatNumber(collisionProbes)} attempts`}
+          value={formatRate(probeArrivalRate, 1)}
+          note={probeArrivalRate === null ? "No measured attempts" : `${formatNumber(collisionArrivals)} of ${formatNumber(collisionProbes)} attempts`}
           tone="coral"
         />
         <Metric
@@ -565,32 +522,10 @@ export default function Home() {
         />
       </section>
 
-      <section className="signal-strip" aria-label="Pipeline status">
-        <div className="section-shell">
-          <span>System signal</span>
-          <strong>
-            {stale ? "Public aggregate needs attention" : "Independent analytics online"}
-          </strong>
-          <div className="signal-trace" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <small>
-            {refreshState === "offline" ? "Endpoint unavailable" : "Snapshot refresh"}
-            {" · "}{relativeAge(snapshot.generated_at, now)}
-          </small>
-        </div>
-      </section>
+      <aside className="overview-notes section-shell">
+        <span>— Unavailable or no denominator</span>
+        <span>No raw payloads, agent IDs, lease IDs, or full Git SHAs are published.</span>
+      </aside>
 
       <div className="dashboard-body section-shell">
         <NmCarousel snapshot={snapshot as unknown as NmSnapshot} />
@@ -599,7 +534,7 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <span className="kicker">01 / Autonomous progression</span>
-              <h2>{dailyFights.length} days.<br />One evolving agent.</h2>
+              <h2>Recent activity</h2>
             </div>
             <div className="section-stat">
               <span>Milestone signal</span>
@@ -608,12 +543,13 @@ export default function Home() {
             </div>
           </div>
 
+          {dailyFights.length === 0 ? <p>Daily fight counts unavailable.</p> : (
           <div className="progression-layout">
             <div className="chart-card">
               <div className="chart-header">
                 <div>
                   <h3>Completed fights by day</h3>
-                  <p>Count of `fight_complete` events</p>
+                  <p>Count of <code>fight_complete</code> events</p>
                 </div>
                 <span className="source-tag">GOLD / PROGRESSION</span>
               </div>
@@ -641,10 +577,10 @@ export default function Home() {
               <div className="peak-delta">
                 <span>
                   {peakDelta === null
-                    ? "First observed day"
+                    ? "—"
                     : `${peakDelta >= 0 ? "+" : ""}${peakDelta.toFixed(1)}%`}
                 </span>
-                <small>{peakDelta === null ? "baseline" : "vs. prior day"}</small>
+                <small>{peakDelta === null ? "no usable baseline" : "vs. prior day"}</small>
               </div>
               <div className="peak-rings" aria-hidden="true">
                 <i />
@@ -653,6 +589,7 @@ export default function Home() {
               </div>
             </aside>
           </div>
+          )}
 
           <ProgressionRatePanel snapshot={snapshot as unknown as ProgressionSnapshot} />
 
@@ -677,17 +614,18 @@ export default function Home() {
                 <h2>Attack rejection trend.</h2>
               </div>
               <span className="direction-chip">
-                {rejectionDelta <= 0 ? "↓" : "↑"} {Math.abs(rejectionDelta).toFixed(1)} pts
+                {rejectionDelta === null ? "Change unavailable" : `${rejectionDelta > 0 ? "+" : ""}${rejectionDelta.toFixed(1)} pts`}
               </span>
             </div>
             <div className="rate-list">
+              {!combatDays.length && <p>Rates unavailable.</p>}
               {combatDays.map((point) => (
                 <div className="rate-row" key={point.day}>
                   <span>{point.day}</span>
                   <div className="rate-track">
-                    <div className="rate-fill" style={{ width: `${point.rate}%` }} />
+                    {point.rate != null && <div className="rate-fill" style={{ width: `${point.rate * 100}%` }} />}
                   </div>
-                  <strong>{point.rate.toFixed(1)}%</strong>
+                  <strong>{formatRate(point.rate, 1)}</strong>
                   <small>{point.fights} fights</small>
                 </div>
               ))}
@@ -735,11 +673,16 @@ export default function Home() {
               <div
                 className="outcome-ring"
                 role="img"
-                aria-label={`Collision probe outcomes: ${(probeArrivalRate * 100).toFixed(1)} percent arrived, ${collisionProbes ? ((partialProgress / collisionProbes) * 100).toFixed(1) : "0.0"} percent partial progress, ${collisionProbes ? ((stalledProbes / collisionProbes) * 100).toFixed(1) : "0.0"} percent stalled`}
+                aria-label={outcomesKnown
+                  ? `Collision probe outcomes: ${formatRate(probeArrivalRate, 1)} arrived, ${formatRate(partialProgress / collisionProbes, 1)} partial progress, ${formatRate(stalledProbes / collisionProbes, 1)} stalled`
+                  : "Collision probe breakdown unavailable"}
+                style={outcomesKnown ? {
+                  background: `conic-gradient(var(--acid) 0 ${arrivalEnd}%, var(--violet) ${arrivalEnd}% ${partialEnd}%, var(--coral) ${partialEnd}% 100%)`,
+                } : undefined}
               >
                 <div>
-                  <strong>{(probeArrivalRate * 100).toFixed(1)}%</strong>
-                  <span>arrived</span>
+                  <strong>{outcomesKnown ? formatRate(probeArrivalRate, 1) : "—"}</strong>
+                  <span>{outcomesKnown ? "arrived" : "unavailable"}</span>
                 </div>
               </div>
               <ul className="legend outcome-legend">
@@ -770,22 +713,23 @@ export default function Home() {
           </article>
         </section>
 
-        <section className="panel operations-panel">
+        <section className="panel operations-panel" id="operations">
           <div className="section-heading">
             <div>
               <span className="kicker">04 / MCP operation reliability</span>
-              <h2>A quiet control plane is a healthy one.</h2>
+              <h2>Most frequent operations</h2>
             </div>
             <div className="section-stat danger-stat">
               <span>Failed operations</span>
               <strong>{formatNumber(mcpFailed)}</strong>
-              <small>{formatRate(mcpOperations > 0 ? mcpFailed / mcpOperations : 0)} of total</small>
+              <small>{mcpOperations > 0 ? `${formatRate(mcpFailed / mcpOperations)} of total` : "Rate unavailable"}</small>
             </div>
           </div>
           <div className="operation-table" role="table" aria-label="Top MCP operations">
             <div className="operation-head" role="row">
               <span>Operation</span><span>Volume</span><span>Success</span>
             </div>
+            {!operations.length && <p>Operation counts unavailable.</p>}
             {operations.map((operation) => (
               <div className="operation-row" role="row" key={operation.name}>
                 <code>{operation.name}</code>
@@ -803,14 +747,14 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <span className="kicker">05 / Data quality</span>
-              <h2>Every published boundary reconciled.</h2>
+              <h2>Source reconciliation</h2>
             </div>
-            <div className="quality-badge"><i /> {formatNumber(duplicateEventIds)} duplicate event IDs</div>
+            <div className="quality-badge" data-review={duplicateEventIds !== 0}><i /> {formatNumber(duplicateEventIds)} duplicate event IDs</div>
           </div>
           <div className="quality-summary">
             <div><strong>{qualityRows.length}</strong><span>tracked sources</span></div>
             <div><strong>{formatNumber(bronzeRows)}</strong><span>Bronze events</span></div>
-            <div><strong>PASS</strong><span>dbt build status</span></div>
+            <div><strong>{qualityRows.length ? qualityRows.filter((row) => row.status === "Review").length : "—"}</strong><span>sources needing review</span></div>
           </div>
           <div className="quality-table" role="table" aria-label="Source reconciliation">
             <div className="quality-head" role="row">
@@ -821,7 +765,7 @@ export default function Home() {
                 <strong>{row.source}</strong>
                 <span>{row.rows}</span>
                 <span>{row.malformed}</span>
-                <span className="status"><i /> {row.status}</span>
+                <span className="status" data-review={row.status === "Review"}><i /> {row.status}</span>
               </div>
             ))}
           </div>
@@ -856,7 +800,7 @@ export default function Home() {
             <strong>FFXI Telemetry</strong>
             <span>Independent from gameplay by design.</span>
           </div>
-          <p>Reviewed public aggregates refresh hourly.</p>
+          <p>Public aggregates · DuckDB, dbt and Parquet</p>
         </div>
       </footer>
     </main>
